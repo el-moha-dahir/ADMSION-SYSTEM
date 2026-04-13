@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Register — Garissa University Admissions</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+<div class="login-page">
+
+    <div class="login-left">
+        <div class="crest">&#127979;</div>
+        <h1>GARISSA UNIVERSITY COLLEGE</h1>
+        <div class="tagline">New Student Registration</div>
+        <div class="divider"></div>
+        <div class="info-text">
+            Create your account to begin<br>
+            your admission application.<br><br>
+            Use your National ID number<br>
+            as your login username.
+        </div>
+    </div>
+
+    <div class="login-right">
+        <div class="form-heading">Create Account</div>
+        <div class="form-sub">Fill in your details to register as a new applicant</div>
+
+        {% if error %}
+        <div class="alert-error">{{ error }}</div>
+        {% endif %}
+
+        <form method="POST">
+            <div class="field">
+                <label>Full Name</label>
+                <input type="text" name="full_name" placeholder="e.g. Amina Hassan Mohamed" required>
+            </div>
+            <div class="two-col">
+                <div class="field">
+                    <label>National ID Number</label>
+                    <input type="text" name="id_number" placeholder="e.g. 34567890" required>
+                </div>
+                <div class="field">
+                    <label>Phone Number</label>
+                    <input type="text" name="phone" placeholder="e.g. 0712345678" required>
+                </div>
+            </div>
+            <div class="field">
+                <label>Email Address</label>
+                <input type="email" name="email" placeholder="e.g. amina@email.com" required>
+            </div>
+            <div class="field">
+                <label>Password</label>
+                <input type="password" name="password" placeholder="Choose a password" required>
+            </div>
+            <button type="submit" class="btn btn-green" style="width:100%; padding:12px;">
+                CREATE ACCOUNT &rarr;
+            </button>
+        </form>
+
+        <p style="text-align:center; margin-top:24px; font-size:13px; color:#888; font-family:Arial,sans-serif;">
+            Already registered?
+            <a href="{{ url_for('auth.login') }}" style="color:#2e5c1e; font-weight:bold;">Sign in here</a>
+        </p>
+    </div>
+
+</div>
+</body>
+</html>

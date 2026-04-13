@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Dashboard — Student Portal</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+<div class="app-layout">
+
+    <!-- SIDEBAR -->
+    <div class="sidebar">
+        <div class="sidebar-logo">
+            <span class="logo-icon">&#127979;</span>
+            <h2>Garissa University</h2>
+            <p>Student Portal</p>
+        </div>
+        <div class="sidebar-menu">
+            <div class="menu-label">Navigation</div>
+            <a href="{{ url_for('student.dashboard') }}" class="active">
+                <span class="menu-icon">&#128203;</span> Dashboard
+            </a>
+            <a href="{{ url_for('student.apply') }}">
+                <span class="menu-icon">&#128196;</span> Apply for Admission
+            </a>
+        </div>
+        <div class="sidebar-bottom">
+            <a href="{{ url_for('auth.logout') }}">&#x2192; Logout</a>
+        </div>
+    </div>
+
+    <!-- MAIN -->
+    <div class="main-content">
+        <div class="topbar">
+            <div class="page-name">My Dashboard</div>
+            <div class="user-info">{{ student.full_name }} &nbsp;|&nbsp; ID: {{ student.id_number }}</div>
+        </div>
+
+        <div class="content-wrap">
+
+            <div class="welcome-banner">
+                <div>
+                    <div class="greet">Welcome, {{ student.full_name }}</div>
+                    <div class="sub">Track your admission applications below</div>
+                </div>
+                <div class="date-badge">{{ student.email }}</div>
+            </div>
+
+            <!-- Stats -->
+            <div class="stats-strip">
+                <div class="stat-tile">
+                    <div class="num">{{ applications | length }}</div>
+                    <div class="lbl">Total Applications</div>
+                </div>
+                <div class="stat-tile gold">
+                    <div class="num">{{ applications | selectattr('status','equalto','pending') | list | length }}</div>
+                    <div class="lbl">Pending</div>
+                </div>
+                <div class="stat-tile green">
+                    <div class="num">{{ applications | selectattr('status','equalto','approved') | list | length }}</div>
+                    <div class="lbl">Approved</div>
+                </div>
+                <div class="stat-tile red">
+                    <div class="num">{{ applications | selectattr('status','equalto','rejected') | list | length }}</div>
+                    <div class="lbl">Rejected</div>
+                </div>
+            </div>
+
+            <!-- Action -->
+            <div class="btn-row">
+                <a href="{{ url_for('student.apply') }}" class="btn btn-green">+ Submit New Application</a>
+            </div>
+
+            <!-- Table -->
+            <div class="box">
+                <div class="box-header">
+                    <h3>My Applications</h3>
+                </div>
+                <div class="box-body">
+                    {% if applications %}
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>#</th>
+                                <th>Course Applied</th>
+                                <th>Level</th>
+                                <th>KCSE</th>
+                                <th>Date</th>
+                                <th>Status</th>
+                                <th>Result</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for app in applications %}
+                            <tr>
+                                <td>{{ loop.index }}</td>
+                                <td>{{ app.course_applied }}</td>
+                                <td>{{ app.level }}</td>
+                                <td>{{ app.kcse_results }}</td>
+                                <td>{{ app.date_submitted.strftime('%d %b %Y') }}</td>
+                                <td><span class="badge badge-{{ app.status }}">{{ app.status }}</span></td>
+                                <td>
+                                    <a href="{{ url_for('student.result', app_id=app.id) }}" class="btn-view">View</a>
+                                </td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                    {% else %}
+                    <div class="empty">You have not submitted any application yet. <a href="{{ url_for('student.apply') }}" style="color:#2e5c1e;">Apply now</a></div>
+                    {% endif %}
+                </div>
+            </div>
+
+        </div>
+        <div class="footer">GARISSA UNIVERSITY COLLEGE &mdash; STUDENT ADMISSION MANAGEMENT SYSTEM</div>
+    </div>
+
+</div>
+</body>
+</html>

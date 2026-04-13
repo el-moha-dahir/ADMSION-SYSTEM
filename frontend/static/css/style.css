@@ -1,0 +1,195 @@
+/* =============================================
+   STUDENT ADMISSION MANAGEMENT SYSTEM
+   Garissa University College
+   UI Design: Official Admission Portal Style
+   ============================================= */
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+    font-family: Georgia, 'Times New Roman', serif;
+    background-color: #eef2e6;
+    color: #1a1a1a;
+    font-size: 14px;
+}
+
+/* ── LOGIN PAGE ── */
+.login-page { display: flex; min-height: 100vh; }
+
+.login-left {
+    width: 45%;
+    background-color: #2e5c1e;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 50px 40px;
+    text-align: center;
+}
+.login-left .crest { font-size: 64px; margin-bottom: 20px; }
+.login-left h1 { color: #ffffff; font-size: 22px; letter-spacing: 1px; line-height: 1.5; margin-bottom: 10px; }
+.login-left .tagline { color: #a8d08d; font-size: 13px; font-style: italic; margin-bottom: 24px; }
+.login-left .divider { width: 60px; height: 3px; background-color: #f0c020; margin: 0 auto 20px auto; }
+.login-left .info-text { color: #c8e6b0; font-size: 12px; line-height: 1.8; }
+
+.login-right {
+    width: 55%;
+    background-color: #ffffff;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 60px 50px;
+}
+.login-right .form-heading { font-size: 24px; color: #2e5c1e; margin-bottom: 6px; font-weight: bold; }
+.login-right .form-sub { color: #888; font-size: 13px; margin-bottom: 32px; font-style: italic; }
+
+/* ── SIDEBAR LAYOUT ── */
+.app-layout { display: flex; min-height: 100vh; }
+
+.sidebar {
+    width: 240px;
+    background-color: #2e5c1e;
+    display: flex;
+    flex-direction: column;
+    flex-shrink: 0;
+    position: fixed;
+    top: 0; left: 0;
+    height: 100vh;
+    overflow-y: auto;
+}
+
+.sidebar-logo { padding: 24px 20px; border-bottom: 1px solid #3d7a28; }
+.sidebar-logo .logo-icon { font-size: 28px; display: block; margin-bottom: 6px; }
+.sidebar-logo h2 { color: #ffffff; font-size: 14px; letter-spacing: 0.5px; line-height: 1.4; }
+.sidebar-logo p { color: #a8d08d; font-size: 11px; margin-top: 3px; font-style: italic; }
+
+.sidebar-menu { padding: 20px 0; flex: 1; }
+.sidebar-menu .menu-label {
+    color: #7ab860; font-size: 10px; text-transform: uppercase;
+    letter-spacing: 1.5px; padding: 8px 20px 4px 20px; font-family: Arial, sans-serif;
+}
+.sidebar-menu a {
+    display: flex; align-items: center; gap: 10px;
+    padding: 12px 20px; color: #c8e6b0; text-decoration: none;
+    font-size: 13px; font-family: Arial, sans-serif;
+    border-left: 3px solid transparent;
+}
+.sidebar-menu a:hover, .sidebar-menu a.active {
+    background-color: #3d7a28; color: #ffffff; border-left-color: #f0c020;
+}
+
+.sidebar-bottom { padding: 16px 20px; border-top: 1px solid #3d7a28; }
+.sidebar-bottom a { display: block; color: #ff9a9a; text-decoration: none; font-size: 13px; font-family: Arial, sans-serif; padding: 8px 0; }
+.sidebar-bottom a:hover { color: #ff6b6b; }
+
+.main-content { margin-left: 240px; flex: 1; display: flex; flex-direction: column; }
+
+.topbar {
+    background-color: #ffffff; border-bottom: 2px solid #d4e6c3;
+    padding: 14px 30px; display: flex; justify-content: space-between; align-items: center;
+}
+.topbar .page-name { font-size: 16px; color: #2e5c1e; font-weight: bold; }
+.topbar .user-info { font-size: 12px; color: #888; font-family: Arial, sans-serif; font-style: italic; }
+
+.content-wrap { padding: 28px 30px; flex: 1; }
+
+/* ── WELCOME BANNER ── */
+.welcome-banner {
+    background: linear-gradient(135deg, #2e5c1e 0%, #4a8a30 100%);
+    color: white; padding: 20px 24px; margin-bottom: 26px;
+    display: flex; justify-content: space-between; align-items: center;
+}
+.welcome-banner .greet { font-size: 18px; font-weight: bold; }
+.welcome-banner .sub { font-size: 12px; color: #c8e6b0; margin-top: 4px; font-family: Arial, sans-serif; }
+.welcome-banner .date-badge { background-color: rgba(255,255,255,0.15); padding: 8px 14px; font-size: 12px; font-family: Arial, sans-serif; color: #e0f0d0; }
+
+/* ── STATS ── */
+.stats-strip { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 16px; margin-bottom: 28px; }
+
+.stat-tile {
+    background-color: #ffffff; border: 1px solid #d4e6c3;
+    padding: 18px 16px; text-align: center;
+    position: relative; overflow: hidden;
+}
+.stat-tile::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 4px; background-color: #2e5c1e; }
+.stat-tile.gold::before  { background-color: #e6a800; }
+.stat-tile.green::before { background-color: #27a040; }
+.stat-tile.red::before   { background-color: #c0392b; }
+.stat-tile.blue::before  { background-color: #2471a3; }
+
+.stat-tile .num { font-size: 38px; font-weight: bold; color: #2e5c1e; font-family: Arial, sans-serif; line-height: 1; }
+.stat-tile.gold .num  { color: #e6a800; }
+.stat-tile.green .num { color: #27a040; }
+.stat-tile.red .num   { color: #c0392b; }
+.stat-tile.blue .num  { color: #2471a3; }
+.stat-tile .lbl { font-size: 11px; color: #888; margin-top: 6px; font-family: Arial, sans-serif; text-transform: uppercase; letter-spacing: 0.8px; }
+
+/* ── BOX ── */
+.box { background-color: #ffffff; border: 1px solid #d4e6c3; margin-bottom: 22px; }
+.box-header { background-color: #f4faf0; border-bottom: 1px solid #d4e6c3; padding: 12px 20px; display: flex; justify-content: space-between; align-items: center; }
+.box-header h3 { font-size: 13px; color: #2e5c1e; text-transform: uppercase; letter-spacing: 1px; font-family: Arial, sans-serif; }
+.box-body { padding: 20px; }
+
+.btn-row { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 22px; }
+
+/* ── BUTTONS ── */
+.btn { display: inline-block; padding: 10px 22px; font-size: 13px; cursor: pointer; border: none; text-decoration: none; font-family: Arial, sans-serif; border-radius: 2px; }
+.btn-green { background-color: #2e5c1e; color: #ffffff; }
+.btn-green:hover { background-color: #245018; }
+.btn-gold { background-color: #e6a800; color: #1a1a1a; }
+.btn-gold:hover { background-color: #cc9600; }
+.btn-grey { background-color: #6c757d; color: white; }
+.btn-grey:hover { background-color: #5a6268; }
+.btn-approve { background-color: #27a040; color: white; padding: 5px 12px; font-size: 12px; border-radius: 2px; text-decoration: none; font-family: Arial, sans-serif; }
+.btn-reject  { background-color: #c0392b; color: white; padding: 5px 12px; font-size: 12px; border-radius: 2px; text-decoration: none; font-family: Arial, sans-serif; }
+.btn-view    { background-color: #2471a3; color: white; padding: 5px 12px; font-size: 12px; border-radius: 2px; text-decoration: none; font-family: Arial, sans-serif; }
+
+/* ── FORM ── */
+.field { margin-bottom: 18px; }
+.field label { display: block; font-size: 12px; color: #555; margin-bottom: 5px; font-family: Arial, sans-serif; font-weight: bold; text-transform: uppercase; letter-spacing: 0.5px; }
+.field input, .field select {
+    width: 100%; padding: 10px 14px; border: 1px solid #c5ddb5;
+    background-color: #f9fdf6; font-family: Georgia, serif;
+    font-size: 14px; color: #1a1a1a; border-radius: 2px;
+}
+.field input:focus, .field select:focus { outline: none; border-color: #2e5c1e; background-color: #ffffff; }
+.two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.login-right .field input, .login-right .field select { border: 1px solid #d0d0d0; background-color: #fafafa; }
+.login-right .field input:focus, .login-right .field select:focus { border-color: #2e5c1e; background-color: white; }
+
+/* ── TABLE ── */
+table { width: 100%; border-collapse: collapse; font-size: 13px; font-family: Arial, sans-serif; }
+table thead { background-color: #2e5c1e; }
+table th { color: #ffffff; padding: 11px 14px; text-align: left; font-weight: normal; font-size: 11px; text-transform: uppercase; letter-spacing: 0.8px; }
+table td { padding: 11px 14px; border-bottom: 1px solid #e8f0e0; color: #333; vertical-align: middle; }
+table tbody tr:nth-child(even) td { background-color: #f4faf0; }
+table tbody tr:hover td { background-color: #e8f5e0; }
+
+/* ── BADGES ── */
+.badge { display: inline-block; padding: 3px 10px; font-size: 11px; font-weight: bold; border-radius: 10px; font-family: Arial, sans-serif; text-transform: uppercase; letter-spacing: 0.5px; }
+.badge-pending  { background-color: #fef9e7; color: #9a7d0a; border: 1px solid #f0c020; }
+.badge-approved { background-color: #eafaf1; color: #1e8449; border: 1px solid #82e0aa; }
+.badge-rejected { background-color: #fdedec; color: #922b21; border: 1px solid #f1948a; }
+
+/* ── RESULT PAGE ── */
+.result-card { text-align: center; padding: 50px 30px; margin-bottom: 22px; }
+.result-card.approved { background-color: #eafaf1; border: 2px solid #82e0aa; }
+.result-card.rejected { background-color: #fdedec; border: 2px solid #f1948a; }
+.result-card.pending  { background-color: #fef9e7; border: 2px solid #f0c020; }
+.result-card .big-icon { font-size: 60px; margin-bottom: 16px; }
+.result-card .result-heading { font-size: 22px; font-weight: bold; margin-bottom: 10px; }
+.result-card .result-message { font-size: 14px; color: #555; font-style: italic; }
+
+/* ── DETAIL VIEW ── */
+.detail-grid { display: grid; grid-template-columns: 200px 1fr; }
+.detail-grid .d-label { background-color: #f4faf0; border: 1px solid #d4e6c3; padding: 11px 16px; font-size: 11px; color: #666; font-family: Arial, sans-serif; text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: -1px; }
+.detail-grid .d-value { border: 1px solid #d4e6c3; border-left: none; padding: 11px 16px; font-size: 13px; color: #1a1a1a; font-family: Arial, sans-serif; margin-bottom: -1px; }
+
+/* ── ALERT ── */
+.alert-error { background-color: #fdedec; border: 1px solid #f1948a; border-left: 5px solid #c0392b; color: #922b21; padding: 11px 16px; margin-bottom: 18px; font-size: 13px; font-family: Arial, sans-serif; border-radius: 2px; }
+
+/* ── EMPTY ── */
+.empty { text-align: center; padding: 50px 20px; color: #aaa; font-style: italic; font-size: 13px; font-family: Arial, sans-serif; }
+
+/* ── FOOTER ── */
+.footer { background-color: #2e5c1e; color: #a8d08d; text-align: center; padding: 14px; font-size: 11px; font-family: Arial, sans-serif; letter-spacing: 0.5px; margin-top: auto; }

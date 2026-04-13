@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>View Application — Admin</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+<div class="app-layout">
+    <div class="sidebar">
+        <div class="sidebar-logo">
+            <span class="logo-icon">&#127979;</span>
+            <h2>Garissa University</h2>
+            <p>Admissions Office</p>
+        </div>
+        <div class="sidebar-menu">
+            <div class="menu-label">Admin Panel</div>
+            <a href="{{ url_for('admin.dashboard') }}"><span class="menu-icon">&#128203;</span> Dashboard</a>
+            <a href="{{ url_for('admin.applications') }}" class="active"><span class="menu-icon">&#128196;</span> Applications</a>
+            <a href="{{ url_for('admin.students') }}"><span class="menu-icon">&#128101;</span> Students</a>
+        </div>
+        <div class="sidebar-bottom">
+            <a href="{{ url_for('auth.logout') }}">&#x2192; Logout</a>
+        </div>
+    </div>
+
+    <div class="main-content">
+        <div class="topbar">
+            <div class="page-name">Application Details</div>
+        </div>
+        <div class="content-wrap">
+
+            <div class="box">
+                <div class="box-header"><h3>Full Application Record</h3></div>
+                <div class="box-body">
+                    <div class="detail-grid">
+                        <div class="d-label">Full Name</div><div class="d-value">{{ application.full_name }}</div>
+                        <div class="d-label">ID Number</div><div class="d-value">{{ application.id_number }}</div>
+                        <div class="d-label">Course Applied</div><div class="d-value">{{ application.course_applied }}</div>
+                        <div class="d-label">Programme Level</div><div class="d-value">{{ application.level }}</div>
+                        <div class="d-label">KCSE Grade</div><div class="d-value">{{ application.kcse_results }}</div>
+                        <div class="d-label">KCPE Marks</div><div class="d-value">{{ application.kcpe_results }}</div>
+                        <div class="d-label">Date Submitted</div><div class="d-value">{{ application.date_submitted.strftime('%d %B %Y, %I:%M %p') }}</div>
+                        <div class="d-label">Current Status</div><div class="d-value"><span class="badge badge-{{ application.status }}">{{ application.status }}</span></div>
+                    </div>
+                </div>
+            </div>
+
+            <div style="display:flex; gap:12px; margin-bottom:20px;">
+                {% if application.status != 'approved' %}
+                <a href="{{ url_for('admin.approve', app_id=application.id) }}" class="btn btn-green">&#10003; Approve</a>
+                {% endif %}
+                {% if application.status != 'rejected' %}
+                <a href="{{ url_for('admin.reject', app_id=application.id) }}" class="btn" style="background:#c0392b;color:white;">&#10007; Reject</a>
+                {% endif %}
+                <a href="{{ url_for('admin.applications') }}" class="btn btn-grey">&larr; Back</a>
+            </div>
+
+        </div>
+        <div class="footer">GARISSA UNIVERSITY COLLEGE &mdash; STUDENT ADMISSION MANAGEMENT SYSTEM</div>
+    </div>
+</div>
+</body>
+</html>

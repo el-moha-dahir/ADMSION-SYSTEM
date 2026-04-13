@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Applications — Admin</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+<div class="app-layout">
+    <div class="sidebar">
+        <div class="sidebar-logo">
+            <span class="logo-icon">&#127979;</span>
+            <h2>Garissa University</h2>
+            <p>Admissions Office</p>
+        </div>
+        <div class="sidebar-menu">
+            <div class="menu-label">Admin Panel</div>
+            <a href="{{ url_for('admin.dashboard') }}"><span class="menu-icon">&#128203;</span> Dashboard</a>
+            <a href="{{ url_for('admin.applications') }}" class="active"><span class="menu-icon">&#128196;</span> Applications</a>
+            <a href="{{ url_for('admin.students') }}"><span class="menu-icon">&#128101;</span> Students</a>
+        </div>
+        <div class="sidebar-bottom">
+            <a href="{{ url_for('auth.logout') }}">&#x2192; Logout</a>
+        </div>
+    </div>
+
+    <div class="main-content">
+        <div class="topbar">
+            <div class="page-name">All Admission Applications</div>
+        </div>
+        <div class="content-wrap">
+            <div class="box">
+                <div class="box-header"><h3>Applications List</h3></div>
+                <div class="box-body">
+                    {% if applications %}
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>#</th><th>Full Name</th><th>ID Number</th>
+                                <th>Course</th><th>Level</th><th>KCSE</th>
+                                <th>Date</th><th>Status</th><th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for app in applications %}
+                            <tr>
+                                <td>{{ loop.index }}</td>
+                                <td>{{ app.full_name }}</td>
+                                <td>{{ app.id_number }}</td>
+                                <td>{{ app.course_applied }}</td>
+                                <td>{{ app.level }}</td>
+                                <td>{{ app.kcse_results }}</td>
+                                <td>{{ app.date_submitted.strftime('%d %b %Y') }}</td>
+                                <td><span class="badge badge-{{ app.status }}">{{ app.status }}</span></td>
+                                <td style="white-space:nowrap;">
+                                    <a href="{{ url_for('admin.view_application', app_id=app.id) }}" class="btn-view">View</a>
+                                    {% if app.status != 'approved' %}
+                                    <a href="{{ url_for('admin.approve', app_id=app.id) }}" class="btn-approve">Approve</a>
+                                    {% endif %}
+                                    {% if app.status != 'rejected' %}
+                                    <a href="{{ url_for('admin.reject', app_id=app.id) }}" class="btn-reject">Reject</a>
+                                    {% endif %}
+                                </td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                    {% else %}
+                    <div class="empty">No applications have been submitted yet.</div>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+        <div class="footer">GARISSA UNIVERSITY COLLEGE &mdash; STUDENT ADMISSION MANAGEMENT SYSTEM</div>
+    </div>
+</div>
+</body>
+</html>

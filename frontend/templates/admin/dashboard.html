@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Admin Dashboard — Admissions</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+<div class="app-layout">
+    <div class="sidebar">
+        <div class="sidebar-logo">
+            <span class="logo-icon">&#127979;</span>
+            <h2>Garissa University</h2>
+            <p>Admissions Office</p>
+        </div>
+        <div class="sidebar-menu">
+            <div class="menu-label">Admin Panel</div>
+            <a href="{{ url_for('admin.dashboard') }}" class="active"><span class="menu-icon">&#128203;</span> Dashboard</a>
+            <a href="{{ url_for('admin.applications') }}"><span class="menu-icon">&#128196;</span> Applications</a>
+            <a href="{{ url_for('admin.students') }}"><span class="menu-icon">&#128101;</span> Students</a>
+        </div>
+        <div class="sidebar-bottom">
+            <a href="{{ url_for('auth.logout') }}">&#x2192; Logout</a>
+        </div>
+    </div>
+
+    <div class="main-content">
+        <div class="topbar">
+            <div class="page-name">Admin Dashboard</div>
+            <div class="user-info">Admissions Officer &nbsp;|&nbsp; Garissa University College</div>
+        </div>
+        <div class="content-wrap">
+
+            <div class="welcome-banner">
+                <div>
+                    <div class="greet">Admissions Office</div>
+                    <div class="sub">Review and manage all student admission applications</div>
+                </div>
+                <div class="date-badge">Garissa University College</div>
+            </div>
+
+            <div class="stats-strip">
+                <div class="stat-tile blue">
+                    <div class="num">{{ total_students }}</div>
+                    <div class="lbl">Registered Students</div>
+                </div>
+                <div class="stat-tile">
+                    <div class="num">{{ total_applications }}</div>
+                    <div class="lbl">Total Applications</div>
+                </div>
+                <div class="stat-tile gold">
+                    <div class="num">{{ pending }}</div>
+                    <div class="lbl">Pending Review</div>
+                </div>
+                <div class="stat-tile green">
+                    <div class="num">{{ approved }}</div>
+                    <div class="lbl">Approved</div>
+                </div>
+                <div class="stat-tile red">
+                    <div class="num">{{ rejected }}</div>
+                    <div class="lbl">Rejected</div>
+                </div>
+            </div>
+
+            <div class="btn-row">
+                <a href="{{ url_for('admin.applications') }}" class="btn btn-green">View All Applications</a>
+                <a href="{{ url_for('admin.students') }}" class="btn btn-gold">View All Students</a>
+            </div>
+
+            <div class="box">
+                <div class="box-header"><h3>Quick Guide</h3></div>
+                <div class="box-body" style="font-family:Arial,sans-serif; color:#555; line-height:1.9; font-size:13px;">
+                    Go to <strong>Applications</strong> to review, approve, or reject student admissions.<br>
+                    Click <strong>View</strong> on any application to read the full details before deciding.<br>
+                    Go to <strong>Students</strong> to see all registered applicant accounts.
+                </div>
+            </div>
+
+        </div>
+        <div class="footer">GARISSA UNIVERSITY COLLEGE &mdash; STUDENT ADMISSION MANAGEMENT SYSTEM</div>
+    </div>
+</div>
+</body>
+</html>

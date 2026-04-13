@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Application Result — Student Portal</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+<div class="app-layout">
+    <div class="sidebar">
+        <div class="sidebar-logo">
+            <span class="logo-icon">&#127979;</span>
+            <h2>Garissa University</h2>
+            <p>Student Portal</p>
+        </div>
+        <div class="sidebar-menu">
+            <div class="menu-label">Navigation</div>
+            <a href="{{ url_for('student.dashboard') }}"><span class="menu-icon">&#128203;</span> Dashboard</a>
+            <a href="{{ url_for('student.apply') }}"><span class="menu-icon">&#128196;</span> Apply for Admission</a>
+        </div>
+        <div class="sidebar-bottom">
+            <a href="{{ url_for('auth.logout') }}">&#x2192; Logout</a>
+        </div>
+    </div>
+
+    <div class="main-content">
+        <div class="topbar">
+            <div class="page-name">Application Result</div>
+        </div>
+        <div class="content-wrap">
+
+            {% if application.status == 'approved' %}
+            <div class="result-card approved">
+                <div class="big-icon">&#9989;</div>
+                <div class="result-heading" style="color:#1e8449;">Congratulations — Admission Approved!</div>
+                <div class="result-message">Welcome to Garissa University College. Your admission has been approved. Please visit the admissions office to complete your registration and collect your joining instructions.</div>
+            </div>
+            {% elif application.status == 'rejected' %}
+            <div class="result-card rejected">
+                <div class="big-icon">&#10060;</div>
+                <div class="result-heading" style="color:#922b21;">Application Not Successful</div>
+                <div class="result-message">We regret to inform you that admission is currently full for your selected programme. We will contact you as soon as a space becomes available. You are welcome to apply for a different programme.</div>
+            </div>
+            {% else %}
+            <div class="result-card pending">
+                <div class="big-icon">&#9203;</div>
+                <div class="result-heading" style="color:#9a7d0a;">Application Under Review</div>
+                <div class="result-message">Your application has been received and is currently being reviewed by the admissions office. Please check back later for your result.</div>
+            </div>
+            {% endif %}
+
+            <div class="box">
+                <div class="box-header"><h3>Application Details</h3></div>
+                <div class="box-body">
+                    <div class="detail-grid">
+                        <div class="d-label">Full Name</div>
+                        <div class="d-value">{{ application.full_name }}</div>
+                        <div class="d-label">ID Number</div>
+                        <div class="d-value">{{ application.id_number }}</div>
+                        <div class="d-label">Course Applied</div>
+                        <div class="d-value">{{ application.course_applied }}</div>
+                        <div class="d-label">Level</div>
+                        <div class="d-value">{{ application.level }}</div>
+                        <div class="d-label">KCSE Grade</div>
+                        <div class="d-value">{{ application.kcse_results }}</div>
+                        <div class="d-label">KCPE Marks</div>
+                        <div class="d-value">{{ application.kcpe_results }}</div>
+                        <div class="d-label">Date Submitted</div>
+                        <div class="d-value">{{ application.date_submitted.strftime('%d %B %Y, %I:%M %p') }}</div>
+                        <div class="d-label">Status</div>
+                        <div class="d-value"><span class="badge badge-{{ application.status }}">{{ application.status }}</span></div>
+                    </div>
+                </div>
+            </div>
+
+            <a href="{{ url_for('student.dashboard') }}" class="btn btn-grey">&larr; Back to Dashboard</a>
+
+        </div>
+        <div class="footer">GARISSA UNIVERSITY COLLEGE &mdash; STUDENT ADMISSION MANAGEMENT SYSTEM</div>
+    </div>
+</div>
+</body>
+</html>
